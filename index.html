@@ -576,17 +576,17 @@
 
       <div class="grid-3">
         <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-info">
-            <h4>📁 大一上共筆總目錄</h4>
-            <span>各科期中／期末共筆 PDF 與勘誤</span>
+          <div class="https://drive.google.com/drive/folders/1TGaMJ2N80XGvlIqjj4Pmxy1lmQrAxNaT?usp=drive_link">
+            <h4>📁 共筆總目錄</h4>
+            <span>P115各科共筆 PDF 與勘誤</span>
           </div>
           <span class="arrow">↗</span>
         </a>
 
-        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+        <a href="https://drive.google.com/drive/folders/1rycIDkP6nAoTxWpKpSGKsd9tOykXV-7B?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-card">
           <div class="link-info">
-            <h4>🧪 實驗課預報與結報範本</h4>
-            <span>普化、普生、有機實驗格式參考</span>
+            <h4>🧪 P115上課錄影</h4>
+            <span>補課系統</span>
           </div>
           <span class="arrow">↗</span>
         </a>
@@ -609,9 +609,9 @@
       </div>
 
       <div class="grid-3">
-        <a href="https://elearningv4.kmu.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-card">
+        <a href="https://wm.kmu.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-card">
           <div class="link-info">
-            <h4>🎓 高醫數位學習平台</h4>
+            <h4>🎓 高醫Xumi平台</h4>
             <span>課程講義下載、作業繳交</span>
           </div>
           <span class="arrow">↗</span>
@@ -813,10 +813,10 @@
 
         const now = new Date();
         const timeStr = now.toTimeString().slice(0, 5);
-        statusEl.textContent = `✅ 已同步試算表（${timeStr} 更新）`;
+        statusEl.textContent = `✅ （${timeStr} 更新公告）`;
       } catch (err) {
         console.error(err);
-        statusEl.textContent = "⚠️ 公告載入失敗，請確認試算表已發布";
+        statusEl.textContent = "⚠️ 公告載入失敗，請洽資訊（確認試算表發佈狀況）";
         SUBJECTS.forEach(subj => {
           document.getElementById("tab-" + subj).innerHTML =
             `<div class="empty-state">暫時無法讀取試算表資料，請稍後重新整理頁面。</div>`;
