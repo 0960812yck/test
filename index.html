@@ -141,8 +141,8 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+      border: 1px solid transparent;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.2s, border-color 0.2s;
     }
 
     .btn:hover {
@@ -173,13 +173,19 @@
     }
 
     .btn-outline {
-      background: transparent;
+      background: #ffffff;
       border: 1px solid var(--border);
       color: var(--text-main);
     }
 
     .btn-outline:hover {
       background: #f8fafc;
+    }
+
+    .btn-outline.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     /* 區塊通用標題 */
@@ -567,75 +573,25 @@
       </div>
     </section>
 
-    <!-- 3. 共筆專區 -->
+    <!-- 3. 共筆專區（自動同步自試算表 type = note） -->
     <section id="notes">
       <div class="section-header">
         <h2 class="section-title">📝 共筆專區</h2>
-        <span class="section-subtitle">點擊下方卡片開啟對應雲端資料夾（可替換為實際 Google Drive 連結）</span>
+        <span class="section-subtitle">點擊下方卡片開啟對應雲端資料夾（自動同步自資源管理表）</span>
       </div>
-
-      <div class="grid-3">
-        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="https://drive.google.com/drive/folders/1TGaMJ2N80XGvlIqjj4Pmxy1lmQrAxNaT?usp=drive_link">
-            <h4>📁 共筆總目錄</h4>
-            <span>P115各科共筆 PDF 與勘誤</span>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a href="https://drive.google.com/drive/folders/1rycIDkP6nAoTxWpKpSGKsd9tOykXV-7B?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-info">
-            <h4>🧪 P115上課錄影</h4>
-            <span>補課系統</span>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-info">
-            <h4>📅 共筆組輪值與進度表</h4>
-            <span>查看本週負責組別與截稿時間</span>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
+      <div class="grid-3" id="notes-grid"></div>
     </section>
 
-    <!-- 4. 網站連結 -->
+    <!-- 4. 網站連結（自動同步自試算表 type = link） -->
     <section id="links">
       <div class="section-header">
         <h2 class="section-title">🔗 常用網站連結</h2>
         <span class="section-subtitle">校務系統、數位學習與藥學查詢工具</span>
       </div>
-
-      <div class="grid-3">
-        <a href="https://wm.kmu.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-info">
-            <h4>🎓 高醫Xumi平台</h4>
-            <span>課程講義下載、作業繳交</span>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a href="https://wac.kmu.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-info">
-            <h4>🏛️ 校務資訊系統 (WAC)</h4>
-            <span>選課、成績查詢、請假與問卷</span>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" class="link-card">
-          <div class="link-info">
-            <h4>🔬 PubMed 文獻資料庫</h4>
-            <span>生醫與藥學期刊論文檢索</span>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
+      <div class="grid-3" id="links-grid"></div>
     </section>
 
-    <!-- 5. 網頁嵌入區塊 -->
+    <!-- 5. 網頁嵌入區塊（自動同步自試算表 type = embed） -->
     <section id="embed">
       <div class="section-header">
         <h2 class="section-title">🖥️ 網頁嵌入區塊</h2>
@@ -643,19 +599,11 @@
       </div>
 
       <div class="card">
-        <div class="embed-controls">
-          <button class="btn btn-primary" onclick="changeEmbed('https://sites.google.com/gap.kmu.edu.tw/p115')">
-            載入原班網參考頁
-          </button>
-          <button class="btn btn-outline" onclick="changeEmbed('https://calendar.google.com/calendar/embed?src=zh-tw.taiwan%23holiday%40group.v.calendar.google.com&ctz=Asia%2FTaipei')">
-            切換為台灣行事曆
-          </button>
-        </div>
-
+        <div class="embed-controls" id="embed-controls"></div>
         <div class="embed-frame-wrapper">
           <iframe
             id="custom-iframe"
-            src="https://calendar.google.com/calendar/embed?src=zh-tw.taiwan%23holiday%40group.v.calendar.google.com&ctz=Asia%2FTaipei"
+            src=""
             title="嵌入式網頁預覽"
             loading="lazy">
           </iframe>
@@ -669,8 +617,71 @@
   </footer>
 
   <script>
-    // Google 試算表發布的 CSV 連結
+    // 1. 公布欄 Google 試算表發布的 CSV 連結
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPpkNUIxa7KjSJ4yJUDPipQIFWuuKgn6cbXkU_jNvm8djOTbM0rlnDR_3l0_za0_MbSr7pnE_1zuye/pub?gid=0&single=true&output=csv";
+
+    // 2. 共筆連結、常用網站、嵌入網址試算表發布的 CSV 連結（若留空則使用下方 FALLBACK_RESOURCES）
+    const RESOURCES_CSV_URL = "";
+
+    // 預設備援資料（當 RESOURCES_CSV_URL 尚未設定或讀取失敗時使用）
+    const FALLBACK_RESOURCES = [
+      {
+        type: "note",
+        title: "📁 共筆總目錄",
+        desc: "P115各科共筆 PDF 與勘誤",
+        url: "https://drive.google.com/drive/folders/1TGaMJ2N80XGvlIqjj4Pmxy1lmQrAxNaT?usp=drive_link",
+        enabled: "TRUE"
+      },
+      {
+        type: "note",
+        title: "🧪 P115上課錄影",
+        desc: "補課系統",
+        url: "https://drive.google.com/drive/folders/1rycIDkP6nAoTxWpKpSGKsd9tOykXV-7B?usp=drive_link",
+        enabled: "TRUE"
+      },
+      {
+        type: "note",
+        title: "📅 共筆組輪值與進度表",
+        desc: "查看本週負責組別與截稿時間",
+        url: "https://drive.google.com",
+        enabled: "TRUE"
+      },
+      {
+        type: "link",
+        title: "🎓 高醫Xumi平台",
+        desc: "課程講義下載、作業繳交",
+        url: "https://wm.kmu.edu.tw/",
+        enabled: "TRUE"
+      },
+      {
+        type: "link",
+        title: "🏛️ 校務資訊系統 (WAC)",
+        desc: "選課、成績查詢、請假與問卷",
+        url: "https://wac.kmu.edu.tw/",
+        enabled: "TRUE"
+      },
+      {
+        type: "link",
+        title: "🔬 PubMed 文獻資料庫",
+        desc: "生醫與藥學期刊論文檢索",
+        url: "https://pubmed.ncbi.nlm.nih.gov/",
+        enabled: "TRUE"
+      },
+      {
+        type: "embed",
+        title: "載入原班網參考頁",
+        desc: "",
+        url: "https://sites.google.com/gap.kmu.edu.tw/p115",
+        enabled: "TRUE"
+      },
+      {
+        type: "embed",
+        title: "切換為台灣行事曆",
+        desc: "",
+        url: "https://calendar.google.com/calendar/embed?src=zh-tw.taiwan%23holiday%40group.v.calendar.google.com&ctz=Asia%2FTaipei",
+        enabled: "TRUE"
+      }
+    ];
 
     const SUBJECTS = ["bio", "chem", "botany", "anatomy", "general"];
 
@@ -681,11 +692,6 @@
 
       btnElement.classList.add("active");
       document.getElementById("tab-" + subjectId).classList.add("active");
-    }
-
-    // 網頁嵌入區塊切換網址
-    function changeEmbed(url) {
-      document.getElementById("custom-iframe").src = url;
     }
 
     // 解析 CSV（支援引號內含逗號的標準格式）
@@ -726,6 +732,19 @@
       return rows;
     }
 
+    // 將 CSV 二維陣列轉為物件陣列
+    function rowsToObjects(rows) {
+      if (!rows || rows.length <= 1) return [];
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = (r[idx] || "").trim();
+        });
+        return obj;
+      });
+    }
+
     // 防止 XSS 的安全跳脫字元
     function escapeHTML(str) {
       return String(str || "")
@@ -734,6 +753,11 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    // 驗證網址協定（僅允許 http / https）
+    function isSafeURL(url) {
+      return /^https?:\/\//i.test(url || "");
     }
 
     // 依標籤決定樣式
@@ -749,7 +773,6 @@
       const statusEl = document.getElementById("sync-status");
 
       try {
-        // 加上時間戳避免瀏覽器快取舊資料
         const response = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`);
         if (!response.ok) throw new Error("無法取得試算表資料");
 
@@ -786,7 +809,6 @@
           const panel = document.getElementById("tab-" + subj);
           const items = grouped[subj];
 
-          // 置頂優先，其次依日期新到舊排序
           items.sort((a, b) => {
             if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
             return b.date.localeCompare(a.date);
@@ -824,7 +846,104 @@
       }
     }
 
-    document.addEventListener("DOMContentLoaded", loadAnnouncements);
+    // 渲染共筆卡片與常用網站卡片
+    function renderLinkCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">目前尚無連結項目</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const safeUrl = isSafeURL(item.url) ? escapeHTML(item.url) : "#";
+        return `
+          <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="link-card">
+            <div class="link-info">
+              <h4>${escapeHTML(item.title)}</h4>
+              <span>${escapeHTML(item.desc)}</span>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    // 渲染網頁嵌入切換按鈕與預設 iframe
+    function renderEmbeds(embeds) {
+      const controlsEl = document.getElementById("embed-controls");
+      const iframeEl = document.getElementById("custom-iframe");
+      const validEmbeds = embeds.filter(item => isSafeURL(item.url));
+
+      if (!validEmbeds.length) {
+        controlsEl.innerHTML = "";
+        iframeEl.src = "";
+        return;
+      }
+
+      window.__EMBED_ITEMS__ = validEmbeds;
+
+      controlsEl.innerHTML = validEmbeds.map((item, idx) => `
+        <button
+          class="btn ${idx === 0 ? "btn-primary active" : "btn-outline"}"
+          onclick="selectEmbed(${idx}, this)">
+          ${escapeHTML(item.title || `嵌入項目 ${idx + 1}`)}
+        </button>
+      `).join("");
+
+      iframeEl.src = validEmbeds[0].url;
+    }
+
+    function selectEmbed(index, btnEl) {
+      const item = (window.__EMBED_ITEMS__ || [])[index];
+      if (!item) return;
+
+      document.querySelectorAll("#embed-controls .btn").forEach((b, i) => {
+        b.classList.remove("active", "btn-primary", "btn-outline");
+        b.classList.add(i === index ? "btn-primary" : "btn-outline");
+      });
+      btnEl.classList.add("active");
+      document.getElementById("custom-iframe").src = item.url;
+    }
+
+    // 載入共筆專區、常用網站與嵌入網址
+    async function loadResources() {
+      let records = FALLBACK_RESOURCES;
+
+      if (RESOURCES_CSV_URL) {
+        try {
+          const response = await fetch(`${RESOURCES_CSV_URL}&_t=${Date.now()}`);
+          if (response.ok) {
+            const parsed = rowsToObjects(parseCSV(await response.text()));
+            if (parsed.length) {
+              records = parsed;
+            }
+          }
+        } catch (err) {
+          console.warn("讀取資源試算表失敗，改用備援資料：", err);
+        }
+      }
+
+      const activeRecords = records.filter(
+        r => String(r.enabled || "TRUE").toUpperCase() !== "FALSE"
+      );
+
+      renderLinkCards(
+        "notes-grid",
+        activeRecords.filter(r => (r.type || "").toLowerCase() === "note")
+      );
+      renderLinkCards(
+        "links-grid",
+        activeRecords.filter(r => (r.type || "").toLowerCase() === "link")
+      );
+      renderEmbeds(
+        activeRecords.filter(r => (r.type || "").toLowerCase() === "embed")
+      );
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadAnnouncements();
+      loadResources();
+    });
   </script>
 </body>
 </html>
