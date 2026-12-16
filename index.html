@@ -1,35 +1,675 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>唐詩</title>
-        <link rel="stylesheet" href="css.css">
-    </head>
-    <body>
-        <div id="sitebody">
-            <div id="one"> 
-                <h1>賊 退 示 官 吏 并 序</h1>
-                <h2>作者: 元 結 　　 詩體: 五 言 古 詩</h2>
-                <p>昔 歲 逢 太 平 ，	　山 林 二 十 年 。</p>
-                <p><b>井 稅 有 常 期 ，	　日 晏 猶 得 眠 。<br/></b>
-                <i>泉 源 在 庭 戶 ，	　洞 壑 當 門 前 。</i><br>
-                忽 然 遭 世 變 ，	　數 歲 親 戎 旃 。</p>
-                <p><strong>今 來 典 斯 郡 ，	　山 夷 又 紛 然 。</strong></p>    
-                <button onclick="window.open('https://www.google.com.uk/')">GOOGLE</button>
-                <button onclick="window.open('https://www.youtube.com/')">youtube</button>
-            </div>
-            <div id =two>
-                <p>12</p>
-            </div>
-            <div id="three">
-            <p>123</p>
-            </div>
-            <div id="four">
-            <p>1234</p>
-            </div>
-            <div id="five">
-            <p>12345</p>
-            </div>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMUP115 藥學系班網</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #0f766e;       /* 醫藥學系沉穩青綠色 */
+      --primary-light: #e6f4f1;
+      --accent: #2563eb;        /* 互動按鈕藍 */
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span.badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* 主容器 */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    /* Hero 歡迎橫幅 */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      color: #ccfbf1;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    /* 區塊通用標題 */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 卡片區塊 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* 1. 公布欄（各科分頁標籤） */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .notice-panel {
+      display: none;
+    }
+
+    .notice-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .notice-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .notice-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: #b91c1c;
+      margin-right: 0.5rem;
+    }
+
+    .notice-tag.info {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .notice-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* 2. 學習專區（普生題庫 + 看漫畫學藥植） */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-ready {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-soon {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* 3. 共筆專區 & 網站連結 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    .link-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .link-info h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .link-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .arrow {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* 4. 網頁嵌入區塊 */
+    .embed-controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .embed-frame-wrapper {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .embed-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        💊 藥學系班網 <span class="badge">KMUP115</span>
+      </a>
+      <nav>
+        <a href="#announcements">各科公布欄</a>
+        <a href="#study">題庫與藥植</a>
+        <a href="#notes">共筆專區</a>
+        <a href="#links">常用連結</a>
+        <a href="#embed">網頁嵌入</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 歡迎橫幅 -->
+    <section class="hero">
+      <div>
+        <h1>KMUP115 藥學系學習資源與班級資訊網</h1>
+        <p>整合各科考試公告、普生自主練習題庫、藥用植物學漫畫與班級共筆雲端。</p>
+      </div>
+      <div class="hero-actions">
+        <!-- 這裡連到你的普生題庫 HTML -->
+        <a href="biology.html" class="btn btn-white">🧬 前往普生題庫</a>
+        <a href="#notes" class="btn btn-primary">📂 進入共筆專區</a>
+      </div>
+    </section>
+
+    <!-- 1. 公布欄（每個科目一個分頁） -->
+    <section id="announcements">
+      <div class="section-header">
+        <h2 class="section-title">📢 各科公布欄</h2>
+        <span class="section-subtitle">點選科目切換最新作業、小考與調課通知</span>
+      </div>
+
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" onclick="switchTab('bio', this)">普通生物學</button>
+          <button class="tab-btn" onclick="switchTab('chem', this)">有機化學</button>
+          <button class="tab-btn" onclick="switchTab('botany', this)">藥用植物學</button>
+          <button class="tab-btn" onclick="switchTab('anatomy', this)">解剖生理學</button>
+          <button class="tab-btn" onclick="switchTab('general', this)">班務 / 通識</button>
         </div>
-    </body>
+
+        <!-- 普通生物學 -->
+        <div id="tab-bio" class="notice-panel active">
+          <ul class="notice-list">
+            <li class="notice-item">
+              <div><span class="notice-tag">重要</span>Ch.17–23 自主練習題庫已更新至線上系統，考前請多加利用。</div>
+              <span class="notice-date">2026/12/16</span>
+            </li>
+            <li class="notice-item">
+              <div><span class="notice-tag info">實驗</span>本週普生實驗需攜帶實驗衣與預報，遲到超過 15 分鐘不予補做。</div>
+              <span class="notice-date">2026/12/14</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 有機化學 -->
+        <div id="tab-chem" class="notice-panel">
+          <ul class="notice-list">
+            <li class="notice-item">
+              <div><span class="notice-tag">小考</span>下週三第一節舉行反應機構隨堂測驗（範圍：Ch.8–Ch.10）。</div>
+              <span class="notice-date">2026/12/15</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 藥用植物學 -->
+        <div id="tab-botany" class="notice-panel">
+          <ul class="notice-list">
+            <li class="notice-item">
+              <div><span class="notice-tag info">講義</span>期末標本辨識重點整理表已上傳至共筆雲端資料夾。</div>
+              <span class="notice-date">2026/12/12</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 解剖生理學 -->
+        <div id="tab-anatomy" class="notice-panel">
+          <ul class="notice-list">
+            <li class="notice-item">
+              <div><span class="notice-tag info">公告</span>神經與內分泌系統講義勘誤表已更新於教學平台。</div>
+              <span class="notice-date">2026/12/10</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 班務 / 通識 -->
+        <div id="tab-general" class="notice-panel">
+          <ul class="notice-list">
+            <li class="notice-item">
+              <div><span class="notice-tag">提醒</span>期末教學評量問卷填答截止日為本週五 23:59，請同學記得完成。</div>
+              <span class="notice-date">2026/12/16</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 普生題庫 & 看漫畫學藥植 -->
+    <section id="study">
+      <div class="section-header">
+        <h2 class="section-title">📚 自主學習與互動專區</h2>
+        <span class="section-subtitle">線上刷題與圖像化記憶工具</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- 普生題庫卡片 -->
+        <div class="card feature-card">
+          <div>
+            <span class="feature-badge badge-ready">已上線・互動題庫</span>
+            <h3>🧬 普生題庫（Biology 這不是考古題）</h3>
+            <p>參考 Campbell Biology 12th ed. 編寫，支援依章節篩選（Ch.17–23）、隨機洗牌、即時回饋與作答檢核。</p>
+          </div>
+          <div>
+            <!-- 請將你的另一個題庫 HTML 命名為 biology.html 並放在同一層目錄 -->
+            <a href="biology.html" class="btn btn-primary">開始刷題 →</a>
+          </div>
+        </div>
+
+        <!-- 看漫畫學藥植卡片（稍後補上） -->
+        <div class="card feature-card">
+          <div>
+            <span class="feature-badge badge-soon">製作中・稍後補上</span>
+            <h3>🌿 看漫畫學藥植</h3>
+            <p>用輕鬆的四格漫畫與記憶口訣拆解科別特徵、拉丁學名與藥用部位，讓植物分類不再死背。</p>
+          </div>
+          <div>
+            <button class="btn btn-outline" onclick="alert('「看漫畫學藥植」內容正在繪製整理中，敬請期待！')">
+              🚧 內容建置中（稍後補上）
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 共筆專區 -->
+    <section id="notes">
+      <div class="section-header">
+        <h2 class="section-title">📝 共筆專區</h2>
+        <span class="section-subtitle">點擊下方卡片開啟對應雲端資料夾（請替換為實際 Google Drive 連結）</span>
+      </div>
+
+      <div class="grid-3">
+        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-info">
+            <h4>📁 大一上共筆總目錄</h4>
+            <span>各科期中／期末共筆 PDF 與勘誤</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-info">
+            <h4>🧪 實驗課預報與結報範本</h4>
+            <span>普化、普生、有機實驗格式參考</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-info">
+            <h4>📅 共筆組輪值與進度表</h4>
+            <span>查看本週負責組別與截稿時間</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. 網站連結 -->
+    <section id="links">
+      <div class="section-header">
+        <h2 class="section-title">🔗 常用網站連結</h2>
+        <span class="section-subtitle">校務系統、數位學習與藥學查詢工具</span>
+      </div>
+
+      <div class="grid-3">
+        <a href="https://elearningv4.kmu.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-info">
+            <h4>🎓 高醫數位學習平台</h4>
+            <span>課程講義下載、作業繳交</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a href="https://wac.kmu.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-info">
+            <h4>🏛️ 校務資訊系統 (WAC)</h4>
+            <span>選課、成績查詢、請假與問卷</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div class="link-info">
+            <h4>🔬 PubMed 文獻資料庫</h4>
+            <span>生醫與藥學期刊論文檢索</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. 網頁嵌入區塊 -->
+    <section id="embed">
+      <div class="section-header">
+        <h2 class="section-title">🖥️ 網頁嵌入區塊</h2>
+        <span class="section-subtitle">可直接在站內預覽 Google 日曆、行事曆表單或外部網頁</span>
+      </div>
+
+      <div class="card">
+        <div class="embed-controls">
+          <!-- 你可以把下方的 data-url 換成 Google Calendar、Google 表單或 Notion 公開頁面網址 -->
+          <button class="btn btn-primary" onclick="changeEmbed('https://sites.google.com/gap.kmu.edu.tw/p115')">
+            載入原班網參考頁
+          </button>
+          <button class="btn btn-outline" onclick="changeEmbed('https://calendar.google.com/calendar/embed?src=zh-tw.taiwan%23holiday%40group.v.calendar.google.com&ctz=Asia%2FTaipei')">
+            切換為台灣行事曆
+          </button>
+        </div>
+
+        <div class="embed-frame-wrapper">
+          <iframe
+            id="custom-iframe"
+            src="https://calendar.google.com/calendar/embed?src=zh-tw.taiwan%23holiday%40group.v.calendar.google.com&ctz=Asia%2FTaipei"
+            title="嵌入式網頁預覽"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    KMUP115 藥學系班網 ・ Hosted on Vercel
+  </footer>
+
+  <script>
+    // 各科公布欄分頁切換
+    function switchTab(subjectId, btnElement) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.notice-panel').forEach(panel => panel.classList.remove('active'));
+
+      btnElement.classList.add('active');
+      document.getElementById('tab-' + subjectId).classList.add('active');
+    }
+
+    // 網頁嵌入區塊切換網址
+    function changeEmbed(url) {
+      document.getElementById('custom-iframe').src = url;
+    }
+  </script>
+</body>
 </html>
