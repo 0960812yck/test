@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biology Revision Quiz (Ch. 17–23) — En (UK)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --correct: #15803d;
+      --correct-bg: #f0fdf4;
+      --wrong: #b91c1c;
+      --wrong-bg: #fef2f2;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #f3f4f6; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #1e40af; }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      margin-right: auto;
+    }
+
+    .summary-card {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card.visible { display: block; }
+
+    .summary-score {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .chapter-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chapter-chip {
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.83rem;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-stem {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .option:hover {
+      background: #f9fafb;
+      border-color: #cbd5e1;
+    }
+
+    .option input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+    }
+
+    .option.correct-choice {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .option.wrong-choice {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .feedback.visible { display: block; }
+    .feedback.is-correct {
+      background: var(--correct-bg);
+      border-color: #bbf7d0;
+    }
+    .feedback.is-wrong {
+      background: var(--wrong-bg);
+      border-color: #fecaca;
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 640px) {
+      .controls { position: static; }
+      .footer-bar { flex-direction: column; gap: 10px; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Biology Revision Quiz — Chapters 17–23 (En UK)</h1>
+      <p>Complete bank of 58 multiple-choice questions from your mistake summary (<em>Campbell Biology</em>, 12th ed.).</p>
+    </header>
+
+    <div class="controls">
+      <div class="filters" id="chapterFilters"></div>
+      <div class="actions">
+        <label class="toggle-label">
+          <input type="checkbox" id="instantMode" />
+          Instant feedback
+        </label>
+        <button class="btn" id="shuffleBtn" type="button">Shuffle</button>
+        <button class="btn" id="resetBtn" type="button">Reset</button>
+        <button class="btn btn-primary" id="submitBtn" type="button">Check Answers</button>
+      </div>
+    </div>
+
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-score" id="summaryScore"></div>
+      <div id="summaryDetail"></div>
+      <div class="chapter-breakdown" id="chapterBreakdown"></div>
+      <div style="margin-top: 12px;">
+        <button class="btn" id="retryWrongBtn" type="button">Practise Incorrect Only</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="footer-bar">
+      <span id="progressText" style="color: var(--muted); font-size: 0.9rem;">0 / 58 answered</span>
+      <button class="btn btn-primary" id="submitBtnBottom" type="button">Check Answers</button>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTER_META = [
+      { id: "All", label: "All Chapters" },
+      { id: "Ch. 17", label: "Ch. 17: From Gene to Protein" },
+      { id: "Ch. 18", label: "Ch. 18: Regulation of Gene Expression" },
+      { id: "Ch. 19", label: "Ch. 19: Viruses" },
+      { id: "Ch. 20", label: "Ch. 20: DNA Tools and Biotechnology" },
+      { id: "Ch. 21", label: "Ch. 21: Genomes and Their Evolution" },
+      { id: "Ch. 22", label: "Ch. 22: Descent with Modification" },
+      { id: "Ch. 23", label: "Ch. 23: The Evolution of Populations" }
+    ];
+
+    const QUESTIONS = [
+      // ================= Chapter 17 (12) =================
+      {
+        id: "17-1",
+        chapter: "Ch. 17",
+        concept: "Q5 · Concept 17.1",
+        stem: "Generally speaking, how many genetic codes are used across living organisms, making the code nearly universal?",
+        options: [
+          "One",
+          "One for each domain of life",
+          "Twenty, corresponding to the twenty amino acids",
+          "Four, corresponding to the four RNA bases"
+        ],
+        answer: 0,
+        explanation: "With only minor exceptions, virtually all organisms use the same genetic code to translate mRNA codons into amino acids."
+      },
+      {
+        id: "17-2",
+        chapter: "Ch. 17",
+        concept: "Q9 · Concept 17.1",
+        stem: "More than one codon can specify the same amino acid. Which property of the genetic code does this describe?",
+        options: [
+          "Redundancy (degeneracy)",
+          "Ambiguity",
+          "Universality",
+          "Non-overlapping reading"
+        ],
+        answer: 0,
+        explanation: "The genetic code is redundant because multiple codons can encode the same amino acid (for example, leucine has six codons), yet it is never ambiguous."
+      },
+      {
+        id: "17-3",
+        chapter: "Ch. 17",
+        concept: "Q12 · Concept 17.2",
+        stem: "During gene expression, which enzyme catalyses the linkage of ribonucleotides to synthesise an RNA strand?",
+        options: [
+          "RNA polymerase",
+          "DNA polymerase",
+          "Aminoacyl-tRNA synthetase",
+          "DNA ligase"
+        ],
+        answer: 0,
+        explanation: "RNA polymerase catalyses transcription by joining ribonucleotides complementary to the DNA template strand."
+      },
+      {
+        id: "17-4",
+        chapter: "Ch. 17",
+        concept: "Q13 · Concept 17.2",
+        stem: "Which specific DNA recognition sequence is required for RNA polymerase to bind and initiate transcription?",
+        options: [
+          "Promoter",
+          "Operator",
+          "Intron",
+          "Start codon"
+        ],
+        answer: 0,
+        explanation: "The promoter is the DNA region where RNA polymerase binds to begin transcription."
+      },
+      {
+        id: "17-5",
+        chapter: "Ch. 17",
+        concept: "Q14 · Concept 17.2",
+        stem: "Which of the following statements about transcription is correct? (I) RNA nucleotides are supplied by the cell; (II) the promoter determines where RNA polymerase binds; (III) only one DNA strand serves as the template.",
+        options: [
+          "All of the statements (I, II, and III) are correct.",
+          "Only I and II are correct.",
+          "Only II and III are correct.",
+          "Only I is correct."
+        ],
+        answer: 0,
+        explanation: "During transcription, RNA polymerase binds a promoter, reads a single DNA template strand, and joins cell-supplied RNA nucleotides."
+      },
+      {
+        id: "17-6",
+        chapter: "Ch. 17",
+        concept: "Q26 · Concept 17.4",
+        stem: "What is the primary role of the P site of a ribosome during translation?",
+        options: [
+          "It holds the tRNA carrying the growing polypeptide chain.",
+          "It binds the incoming aminoacyl-tRNA.",
+          "It catalyses the transcription of mRNA from DNA.",
+          "It serves as the exit tunnel for uncharged tRNAs."
+        ],
+        answer: 0,
+        explanation: "The P (peptidyl-tRNA) site holds the tRNA attached to the growing polypeptide chain, whereas the A site receives the incoming aminoacyl-tRNA."
+      },
+      {
+        id: "17-7",
+        chapter: "Ch. 17",
+        concept: "Q28 · Concept 17.4",
+        stem: "Which of the following is an example of a post-translational modification of a polypeptide?",
+        options: [
+          "Cleavage of a polypeptide into two or more chains",
+          "Removal of introns and splicing of exons",
+          "Addition of a 5′ cap to mRNA",
+          "Formation of a polysome on mRNA"
+        ],
+        answer: 0,
+        explanation: "After translation, polypeptides may be cleaved, folded, or chemically modified to become functional proteins."
+      },
+      {
+        id: "17-8",
+        chapter: "Ch. 17",
+        concept: "Q29 · Concept 17.4",
+        stem: "Elongation of a polypeptide chain stops when:",
+        options: [
+          "the ribosome encounters a stop codon",
+          "cellular ATP is completely depleted",
+          "the ribosome reaches the promoter",
+          "the polypeptide reaches a fixed length of 100 amino acids"
+        ],
+        answer: 0,
+        explanation: "When a stop codon enters the A site, a release factor binds instead of a tRNA, triggering release of the completed polypeptide."
+      },
+      {
+        id: "17-9",
+        chapter: "Ch. 17",
+        concept: "Q30 · Concept 17.4",
+        stem: "Polysomes (polyribosomes) are best defined as:",
+        options: [
+          "groups of ribosomes translating the same mRNA simultaneously",
+          "groups of lysosomes degrading misfolded proteins",
+          "complexes of snRNPs that splice pre-mRNA",
+          "clusters of chromosomes within the nucleolus"
+        ],
+        answer: 0,
+        explanation: "Multiple ribosomes can translate a single mRNA at the same time, forming a polysome to increase protein synthesis efficiency."
+      },
+      {
+        id: "17-10",
+        chapter: "Ch. 17",
+        concept: "Q33 · Concept 17.4",
+        stem: "The mRNA codons 5′-CAA-3′ and 5′-CAG-3′ both specify glutamine. Which tRNA can translate both codons?",
+        options: [
+          "The same tRNA with the anticodon 3′-GUU-5′",
+          "A single tRNA with the anticodon 5′-GUU-3′",
+          "Two distinct tRNAs with identical aminoacyl-tRNA synthetases",
+          "A release factor that recognises both codons"
+        ],
+        answer: 0,
+        explanation: "Flexible base pairing at the third codon position (wobble) allows a U at the 5′ end of the anticodon (3′-GUU-5′) to pair with either A or G at the 3′ end of the mRNA codon."
+      },
+      {
+        id: "17-11",
+        chapter: "Ch. 17",
+        concept: "Q34 · Concept 17.4",
+        stem: "Which statement about the structure and base pairing of tRNA is FALSE?",
+        options: [
+          "tRNA is held in a three-dimensional structure by covalent bonds between complementary bases.",
+          "A tRNA molecule is a relatively short, single-stranded RNA.",
+          "Hydrogen bonding between complementary bases folds tRNA into a three-dimensional structure.",
+          "Each tRNA carries a specific amino acid at its 3′ attachment site."
+        ],
+        answer: 0,
+        explanation: "Complementary base pairs in the folded regions of tRNA are stabilised by hydrogen bonds, not covalent bonds."
+      },
+      {
+        id: "17-12",
+        chapter: "Ch. 17",
+        concept: "Q38 · Concept 17.5",
+        stem: "What type of mutation results from the insertion or deletion of a single base pair in DNA?",
+        options: [
+          "Frameshift mutation",
+          "Silent mutation",
+          "Chromosomal inversion",
+          "Missense substitution"
+        ],
+        answer: 0,
+        explanation: "Inserting or deleting a number of base pairs not divisible by three shifts the triplet reading frame, usually altering all downstream amino acids."
+      },
+
+      // ================= Chapter 18 (16) =================
+      {
+        id: "18-1",
+        chapter: "Ch. 18",
+        concept: "Q1 · Concept 18.1",
+        stem: "Why do both bacteria and humans require the amino acid tryptophan?",
+        options: [
+          "It is one of the 20 amino acids used by all organisms to synthesise proteins.",
+          "It is an essential structural component of bacterial cell walls and human bone.",
+          "It functions exclusively as a coenzyme in glycolysis.",
+          "It is required to methylate DNA during replication."
+        ],
+        answer: 0,
+        explanation: "Tryptophan is one of the 20 standard amino acids used across living organisms for protein synthesis."
+      },
+      {
+        id: "18-2",
+        chapter: "Ch. 18",
+        concept: "Q2 · Concept 18.1",
+        stem: "In prokaryotes, a cluster of functionally related genes together with their shared promoter and operator forms:",
+        options: [
+          "an operon",
+          "an enhancer",
+          "a regulatory gene",
+          "a chromatin domain"
+        ],
+        answer: 0,
+        explanation: "An operon consists of the operator, promoter, and coordinately regulated structural genes. The regulatory gene is often located elsewhere."
+      },
+      {
+        id: "18-3",
+        chapter: "Ch. 18",
+        concept: "Q15 · Concept 18.2",
+        stem: "Dioxin enters a cell, binds an intracellular protein, enters the nucleus, and alters gene expression. Which class of signalling molecules does this mimic?",
+        options: [
+          "Steroid hormones",
+          "Peptide hormones",
+          "Neurotransmitters binding ligand-gated ion channels",
+          "Second messengers such as cAMP"
+        ],
+        answer: 0,
+        explanation: "Lipid-soluble steroid hormones cross the plasma membrane and bind intracellular receptors; the hormone–receptor complex acts as a transcriptional regulator in the nucleus."
+      },
+      {
+        id: "18-4",
+        chapter: "Ch. 18",
+        concept: "Q18 · Concept 18.2",
+        stem: "What is an important regulatory significance of alternative RNA splicing?",
+        options: [
+          "It can silence genes or vary protein products, giving cells another way of controlling gene expression.",
+          "It permanently deletes unused exons from genomic DNA.",
+          "It occurs only in prokaryotic operons.",
+          "It prevents RNA polymerase from binding to promoters."
+        ],
+        answer: 0,
+        explanation: "RNA splicing is tightly regulated by cell type, allowing cells to produce different proteins—or non-functional transcripts that silence expression—from the same gene."
+      },
+      {
+        id: "18-5",
+        chapter: "Ch. 18",
+        concept: "Q21 · Concept 18.2",
+        stem: "Expression of a gene located within tightly coiled chromatin is most directly promoted by:",
+        options: [
+          "histone acetylation",
+          "DNA methylation",
+          "formation of heterochromatin",
+          "deletion of enhancers"
+        ],
+        answer: 0,
+        explanation: "Histone acetylation neutralises positive charges on histone tails, loosening chromatin structure and making DNA more accessible to transcription factors and RNA polymerase."
+      },
+      {
+        id: "18-6",
+        chapter: "Ch. 18",
+        concept: "Q22 · Concept 18.2",
+        stem: "Which of the following is NOT associated with epigenetic inheritance?",
+        options: [
+          "Chemical mutagens",
+          "Histone modification",
+          "DNA methylation",
+          "Chromatin remodelling"
+        ],
+        answer: 0,
+        explanation: "Epigenetic inheritance involves heritable changes in gene expression without altering the DNA sequence. Chemical mutagens directly mutate the DNA sequence."
+      },
+      {
+        id: "18-7",
+        chapter: "Ch. 18",
+        concept: "Q24 · Concept 18.2",
+        stem: "How do eukaryotic cells coordinate the expression of functionally related genes located on different chromosomes?",
+        options: [
+          "The genes share specific control elements and respond to the same combination of transcription activators.",
+          "Eukaryotic cells group all related genes into a single operon.",
+          "RNA polymerase transcribes all chromosomes simultaneously as one polycistronic mRNA.",
+          "Each chromosome contains only one gene family."
+        ],
+        answer: 0,
+        explanation: "Even when dispersed across different chromosomes, co-regulated eukaryotic genes share control elements that bind the same combination of transcription factors."
+      },
+      {
+        id: "18-8",
+        chapter: "Ch. 18",
+        concept: "Q30 · Concept 18.4",
+        stem: "What are cells that appear undifferentiated under a microscope but are already committed to becoming muscle cells?",
+        options: [
+          "Myoblasts",
+          "Totipotent stem cells",
+          "Cytoplasmic determinants",
+          "Inducers"
+        ],
+        answer: 0,
+        explanation: "Myoblasts are determined precursor cells committed to the skeletal muscle differentiation pathway."
+      },
+      {
+        id: "18-9",
+        chapter: "Ch. 18",
+        concept: "Q31 · Concept 18.4",
+        stem: "How does the master regulatory protein MyoD promote muscle cell development?",
+        options: [
+          "By turning on the expression of multiple muscle-related genes",
+          "By methylating all non-muscle genes in the genome",
+          "By acting as a structural filament in sarcomeres",
+          "By inhibiting RNA polymerase II"
+        ],
+        answer: 0,
+        explanation: "MyoD is a transcription factor encoded by a master regulatory gene; it activates transcription of itself and multiple muscle-specific genes."
+      },
+      {
+        id: "18-10",
+        chapter: "Ch. 18",
+        concept: "Q32 · Concept 18.4",
+        stem: "What is the genetic source of cytoplasmic determinants found in an unfertilised egg?",
+        options: [
+          "They are coded for by maternal genes.",
+          "They are synthesised by the sperm nucleus upon fertilisation.",
+          "They arise randomly after the blastula stage.",
+          "They are transcribed solely by embryonic p53 genes."
+        ],
+        answer: 0,
+        explanation: "Maternal mRNAs and proteins are deposited into the egg cytoplasm before fertilisation, guiding early embryonic cell fates."
+      },
+      {
+        id: "18-11",
+        chapter: "Ch. 18",
+        concept: "Q33 · Concept 18.4",
+        stem: "During embryonic development, the process by which signals from one group of cells influence the developmental fate of neighbouring cells is called:",
+        options: [
+          "induction",
+          "signal transduction",
+          "transcription",
+          "apoptosis"
+        ],
+        answer: 0,
+        explanation: "Induction is cell-to-cell signalling that directs the differentiation of neighbouring cells. Do not confuse it with signal transduction, which is intracellular signal relay."
+      },
+      {
+        id: "18-12",
+        chapter: "Ch. 18",
+        concept: "Q34 · Concept 18.4",
+        stem: "What is the most likely cause of a Drosophila embryo developing two posterior ends instead of an anterior–posterior axis?",
+        options: [
+          "A mutation in a maternal-effect gene",
+          "A frameshift mutation in a ribosomal RNA gene",
+          "Histone acetylation in adult somatic cells",
+          "Deletion of a prokaryotic operon"
+        ],
+        answer: 0,
+        explanation: "Maternal-effect (egg-polarity) genes establish the anterior–posterior and dorsal–ventral axes of the embryo; mutations can yield symmetrical abnormalities such as two tails."
+      },
+      {
+        id: "18-13",
+        chapter: "Ch. 18",
+        concept: "Q35 · Concept 18.4",
+        stem: "What is the earliest observable molecular sign of cell differentiation?",
+        options: [
+          "mRNAs for tissue-specific proteins appear in a cell.",
+          "The cell visibly changes shape under a light microscope.",
+          "The cell loses half of its chromosomes.",
+          "The nuclear envelope permanently dissolves."
+        ],
+        answer: 0,
+        explanation: "Differentiation begins with selective gene expression—specifically the appearance of mRNAs for tissue-specific proteins—before overt morphological changes appear."
+      },
+      {
+        id: "18-14",
+        chapter: "Ch. 18",
+        concept: "Q39 · Concept 18.5",
+        stem: "Which gene is often called the 'guardian angel of the genome' because it responds to DNA damage?",
+        options: [
+          "The p53 gene",
+          "The ras gene",
+          "The lacZ gene",
+          "The MyoD gene"
+        ],
+        answer: 0,
+        explanation: "p53 is a tumour-suppressor gene that halts the cell cycle to allow DNA repair or triggers apoptosis if damage is irreparable."
+      },
+      {
+        id: "18-15",
+        chapter: "Ch. 18",
+        concept: "Q40 · Concept 18.5",
+        stem: "Which pair correctly matches two genes commonly mutated in colon cancer and their classifications?",
+        options: [
+          "ras (proto-oncogene) and p53 (tumour-suppressor gene)",
+          "ras (tumour-suppressor gene) and p53 (proto-oncogene)",
+          "BRCA1 (proto-oncogene) and MyoD (tumour-suppressor gene)",
+          "Both ras and p53 are proto-oncogenes"
+        ],
+        answer: 0,
+        explanation: "Colorectal cancer typically accumulates activating mutations in proto-oncogenes such as ras alongside loss-of-function mutations in tumour-suppressor genes such as p53."
+      },
+      {
+        id: "18-16",
+        chapter: "Ch. 18",
+        concept: "Q43 · Concept 18.5",
+        stem: "To which class of genes do BRCA1 and BRCA2 belong?",
+        options: [
+          "Tumour-suppressor genes",
+          "Proto-oncogenes",
+          "Maternal-effect genes",
+          "Homeotic genes"
+        ],
+        answer: 0,
+        explanation: "Normal BRCA1 and BRCA2 proteins assist in DNA repair; loss-of-function mutations predispose individuals to breast and ovarian cancers."
+      },
+
+      // ================= Chapter 19 (4) =================
+      {
+        id: "19-1",
+        chapter: "Ch. 19",
+        concept: "Concept 19.3",
+        stem: "Why do RNA viruses generally accumulate mutations more rapidly than DNA viruses?",
+        options: [
+          "No proofreading is performed on RNA molecules during replication.",
+          "RNA viruses are always single-stranded, whereas DNA viruses are double-stranded.",
+          "RNA genomes are substantially larger than DNA genomes.",
+          "Host cells actively degrade DNA viruses before they can replicate."
+        ],
+        answer: 0,
+        explanation: "RNA polymerases used by RNA viruses usually lack proofreading activity, so replication errors are not corrected and persist as mutations."
+      },
+      {
+        id: "19-2",
+        chapter: "Ch. 19",
+        concept: "Concept 19.3",
+        stem: "What is the primary function of haemagglutinin (HA) on the surface of an influenza virus?",
+        options: [
+          "It helps the influenza virus attach to host cells.",
+          "It assists newly assembled virions in leaving infected host cells.",
+          "It reverse-transcribes viral RNA into complementary DNA.",
+          "It repairs mutations in the viral RNA genome."
+        ],
+        answer: 0,
+        explanation: "Haemagglutinin (HA) binds host-cell receptors to mediate viral attachment and entry, whereas neuraminidase (NA) helps newly formed virions release from host cells."
+      },
+      {
+        id: "19-3",
+        chapter: "Ch. 19",
+        concept: "Concept 19.3",
+        stem: "Birds serve as the natural reservoir for which type of influenza virus?",
+        options: [
+          "Influenza A",
+          "Influenza B",
+          "Influenza C",
+          "Influenza D"
+        ],
+        answer: 0,
+        explanation: "Wild aquatic birds are the natural reservoir for influenza A viruses, which can undergo reassortment and give rise to avian and pandemic strains."
+      },
+      {
+        id: "19-4",
+        chapter: "Ch. 19",
+        concept: "Concept 19.3",
+        stem: "Why is avian influenza H5N1 regarded as a greater long-term threat than 2009 H1N1?",
+        options: [
+          "It has a significantly higher mortality rate in infected humans.",
+          "It is a DNA virus that integrates permanently into human chromosomes.",
+          "It already spreads more efficiently from human to human than H1N1.",
+          "It is completely resistant to host immune recognition."
+        ],
+        answer: 0,
+        explanation: "Although H5N1 rarely transmits directly between humans, it causes severe disease with a much higher fatality rate; mutations enabling efficient human-to-human spread could cause a severe pandemic."
+      },
+
+      // ================= Chapter 20 (2) =================
+      {
+        id: "20-1",
+        chapter: "Ch. 20",
+        concept: "Concept 20.1",
+        stem: "In Sanger (dideoxyribonucleotide) sequencing, what does the method produce and why does synthesis stop?",
+        options: [
+          "A set of labelled DNA fragments, each ending at a different nucleotide, because ddNTPs lack a 3′-OH group.",
+          "An entire eukaryotic chromosome sequenced in a single reaction without electrophoresis.",
+          "Uncleaved mRNA transcripts labelled at their 5′ caps.",
+          "Randomly sheared DNA fragments joined by DNA ligase."
+        ],
+        answer: 0,
+        explanation: "Dideoxyribonucleotides (ddNTPs) lack the 3′-OH required for chain elongation, terminating synthesis at each position; electrophoresis then separates the fragments by length."
+      },
+      {
+        id: "20-2",
+        chapter: "Ch. 20",
+        concept: "Concept 20.2",
+        stem: "Why is gene cloning crucial to any application involving a single eukaryotic gene?",
+        options: [
+          "All listed reasons apply: it isolates the target gene from long genomic DNA, rapidly produces many copies, and enables analysis or protein production.",
+          "It sequences an entire eukaryotic chromosome in a single reaction without cloning vectors.",
+          "It permanently silences noncoding DNA inside living human cells.",
+          "It converts eukaryotic introns into prokaryotic promoters."
+        ],
+        answer: 0,
+        explanation: "Eukaryotic genes make up only a small fraction of long chromosomes; cloning isolates a specific gene and produces abundant identical copies for study or protein expression."
+      },
+
+      // ================= Chapter 21 (14) =================
+      {
+        id: "21-1",
+        chapter: "Ch. 21",
+        concept: "Concept 21.2",
+        stem: "Which tool is most appropriate for identifying previously unknown protein-coding genes within raw genomic DNA sequence?",
+        options: [
+          "Software that searches for translational start and stop signals",
+          "A DNA microarray",
+          "Gel electrophoresis of whole-cell proteins",
+          "Random-primer PCR"
+        ],
+        answer: 0,
+        explanation: "Gene-prediction software scans DNA sequences for open reading frames (start/stop signals). DNA microarrays measure expression levels of already-known genes."
+      },
+      {
+        id: "21-2",
+        chapter: "Ch. 21",
+        concept: "Concept 21.3",
+        stem: "What accounts for most of the difference in overall genome size between vertebrates and prokaryotes?",
+        options: [
+          "Vertebrates have more noncoding DNA sequences.",
+          "Vertebrates have proportionately more protein-coding genes than noncoding DNA.",
+          "Prokaryotes lack genes for functional RNA molecules.",
+          "Vertebrate genes are arranged into much larger operons."
+        ],
+        answer: 0,
+        explanation: "The vast difference in genome size is primarily due to noncoding DNA (introns, regulatory sequences, and repetitive elements), not protein-coding gene count."
+      },
+      {
+        id: "21-3",
+        chapter: "Ch. 21",
+        concept: "Concept 21.4",
+        stem: "Which genomic features are characteristic of eukaryotes but absent in prokaryotes? (I) Large stretches of never-expressed DNA; (II) thousands of repeated sequences; (III) introns that can exceed the length of the genes they interrupt.",
+        options: [
+          "All of the listed responses (I, II, and III) are correct.",
+          "Only I and II are correct.",
+          "Only III is correct.",
+          "Only I is correct."
+        ],
+        answer: 0,
+        explanation: "Eukaryotic genomes commonly contain extensive non-expressed DNA, abundant repetitive elements, and large introns."
+      },
+      {
+        id: "21-4",
+        chapter: "Ch. 21",
+        concept: "Concept 21.4",
+        stem: "A human genome has roughly 3 × 10⁹ base pairs, 25% of which is gene-associated, and contains about 20,000 genes. Approximately how much gene-associated DNA corresponds to each gene?",
+        options: [
+          "40,000 base pairs",
+          "4,000 base pairs",
+          "400,000 base pairs",
+          "150,000 base pairs"
+        ],
+        answer: 0,
+        explanation: "Calculation: (3 × 10⁹ × 0.25) ÷ 20,000 = 37,500 bp per gene, which is closest to 40,000 base pairs."
+      },
+      {
+        id: "21-5",
+        chapter: "Ch. 21",
+        concept: "Concept 21.4",
+        stem: "Which type of transposable element moves from one genomic site to another via an RNA intermediate?",
+        options: [
+          "Retrotransposons",
+          "DNA transposons",
+          "Introns",
+          "Plasmids"
+        ],
+        answer: 0,
+        explanation: "Retrotransposons are transcribed into an RNA intermediate and reverse-transcribed into DNA before inserting at a new genomic locus."
+      },
+      {
+        id: "21-6",
+        chapter: "Ch. 21",
+        concept: "Concept 21.5",
+        stem: "Molecular data for the globin gene family best support which evolutionary relationship?",
+        options: [
+          "They evolved from a common globin gene ancestor that gave rise to alpha- and beta-globin genes, myoglobin, and plant leghaemoglobin.",
+          "Alpha-globin and beta-globin arose independently through convergent evolution.",
+          "Plant leghaemoglobin shares no common ancestry with animal globins.",
+          "Myoglobin evolved from a bacterial operon via lateral gene transfer."
+        ],
+        answer: 0,
+        explanation: "Homologous globin genes arose from an ancient ancestral gene via gene duplication and subsequent divergence, rather than convergent evolution."
+      },
+      {
+        id: "21-7",
+        chapter: "Ch. 21",
+        concept: "Concept 21.5",
+        stem: "Why can chromosomal rearrangements be evolutionarily important?",
+        options: [
+          "They can lead to gene duplication, generating a 'spare' copy of a gene that is free to evolve and acquire a new function.",
+          "They prevent any mutations from occurring in coding exons.",
+          "They eliminate all repetitive DNA from eukaryotic chromosomes.",
+          "They ensure that every chromosome carries identical alleles."
+        ],
+        answer: 0,
+        explanation: "Following gene duplication, one copy can retain the original function whilst the second copy accumulates mutations that may confer a novel function."
+      },
+      {
+        id: "21-8",
+        chapter: "Ch. 21",
+        concept: "Concept 21.5",
+        stem: "How can transposable elements promote genetic diversity in populations?",
+        options: [
+          "By any of several methods: carrying exons/genes, altering regulatory transcription strength, supplying new splice sites, or becoming ordinary cellular genes.",
+          "Only by causing lethal frameshift mutations in every cell.",
+          "Only by converting RNA viruses into DNA plasmids.",
+          "Transposable elements cannot contribute to genetic diversity."
+        ],
+        answer: 0,
+        explanation: "Transposable elements can reshape genomes through exon shuffling, altering gene regulation, introducing splice sites, or being domesticated as cellular genes."
+      },
+      {
+        id: "21-9",
+        chapter: "Ch. 21",
+        concept: "Concept 21.6",
+        stem: "What can comparing the genomes of distantly related species, such as yeast and humans, reveal?",
+        options: [
+          "Conserved genes provide insight into their evolutionary relationships and essential shared functions.",
+          "All conserved genes must have arisen by recent lateral gene transfer.",
+          "Yeast and humans belong to the same biological species.",
+          "Every conserved gene is expressed at identical levels in all tissues."
+        ],
+        answer: 0,
+        explanation: "Genes preserved across distant lineages typically reflect common ancestry and critical retained functions; conservation alone does not imply lateral transfer."
+      },
+      {
+        id: "21-10",
+        chapter: "Ch. 21",
+        concept: "Concept 21.6",
+        stem: "Detailed comparison of the human and chimpanzee genomes reveals that:",
+        options: [
+          "most sequence differences are in the form of single-nucleotide substitutions",
+          "more than 50% of protein-coding genes are completely unrelated",
+          "chimpanzees lack transposable elements entirely",
+          "no chromosomal rearrangements distinguish the two species"
+        ],
+        answer: 0,
+        explanation: "Human and chimpanzee DNA sequences are highly similar; although insertions, deletions, and rearrangements exist, single-nucleotide substitutions account for most differences."
+      },
+      {
+        id: "21-11",
+        chapter: "Ch. 21",
+        concept: "Concept 21.6",
+        stem: "Which experimental approaches can be used to investigate the function and evolutionary significance of a highly repeated human gene family?",
+        options: [
+          "All listed approaches: reducing gene copy number in human cells, expressing genes in yeast, examining expression in fly embryos, or creating knockout mice.",
+          "Only sequencing Neanderthal fossils without functional experiments.",
+          "Only performing Hardy–Weinberg calculations on human blood types.",
+          "Only using DNA microarrays on prokaryotic operons."
+        ],
+        answer: 0,
+        explanation: "Combining knockdown/copy-number reduction, heterologous expression in yeast, developmental expression studies in Drosophila, and knockout mice provides complementary evidence."
+      },
+      {
+        id: "21-12",
+        chapter: "Ch. 21",
+        concept: "Concept 21.6",
+        stem: "Sequencing the Neanderthal genome can provide valuable information about:",
+        options: [
+          "All listed areas: language capacity, relationships to modern humans, causes of extinction, and genetic differences linked to communication and tool use.",
+          "Only the diet of Neanderthals, without any insight into modern humans.",
+          "Only prokaryotic genes present in soil bacteria.",
+          "Nothing, because Neanderthal DNA is identical to chimpanzee DNA."
+        ],
+        answer: 0,
+        explanation: "Because Neanderthals and modern humans are closely related, comparing their genomes narrows down candidate genes involved in human evolution."
+      },
+      {
+        id: "21-13",
+        chapter: "Ch. 21",
+        concept: "Concept 21.6",
+        stem: "Which evidence supports an important role for FOXP2 in vertebrate vocal development and its evolution in the human lineage?",
+        options: [
+          "Replacing mouse FOXP2 with a humanised version caused no negative effects on the mice but led to development of brain cells in neural circuits associated with human speech.",
+          "Deleting FOXP2 in mice caused them to speak fluent human words.",
+          "FOXP2 is found only in humans and is completely absent from all other vertebrates.",
+          "Humanised FOXP2 prevented mice from producing any vocalisations."
+        ],
+        answer: 0,
+        explanation: "The lack of harmful effects shows conserved core function, whilst changes in speech-associated neural circuits demonstrate functional evolution of the human FOXP2 allele."
+      },
+      {
+        id: "21-14",
+        chapter: "Ch. 21",
+        concept: "Concept 21.6",
+        stem: "Compared with single-nucleotide polymorphisms (SNPs), what is a major advantage of copy-number variations (CNVs) in human genome studies?",
+        options: [
+          "CNVs occupy much longer stretches of DNA than SNPs and are likely to have greater phenotypic consequences.",
+          "CNVs occur exclusively in noncoding DNA and never affect gene dosage.",
+          "CNVs are always single-base substitutions that are easier to sequence.",
+          "CNVs are completely identical between humans and chimpanzees."
+        ],
+        answer: 0,
+        explanation: "Because CNVs alter the copy number of long DNA segments (often encompassing whole genes or regulatory regions), they tend to exert larger phenotypic effects than individual SNPs."
+      },
+
+      // ================= Chapter 22 (4) =================
+      {
+        id: "22-1",
+        chapter: "Ch. 22",
+        concept: "Q6 · Concept 22.1",
+        stem: "The modern idea of extinction as a common occurrence in Earth's history was first proposed in the early 19th-century writings of:",
+        options: [
+          "Cuvier",
+          "Aristotle",
+          "Lamarck",
+          "Lyell"
+        ],
+        answer: 0,
+        explanation: "Georges Cuvier pioneered palaeontology and advocated catastrophism, arguing that boundaries between fossil strata reflected catastrophic events (such as floods or droughts) that caused extinctions."
+      },
+      {
+        id: "22-2",
+        chapter: "Ch. 22",
+        concept: "Q10 · Concept 22.2",
+        stem: "On which two lines of evidence (observations) did Darwin base his proposal that natural populations can change over time?",
+        options: [
+          "Organisms within a population vary, and all populations produce more offspring than can be supported by the environment, resulting in competition for survival.",
+          "Some individuals have greater reproductive success than others, and favourable traits accumulate over generations.",
+          "Individuals within a population are essentially identical, and the environment induces heritable adaptations as needed.",
+          "Island species around the world are identical to one another, and species never go extinct."
+        ],
+        answer: 0,
+        explanation: "Variation within populations and overproduction of offspring leading to competition are Darwin's two key observations (lines of evidence). Differential reproductive success and accumulation of favourable traits are inferences drawn from those observations."
+      },
+      {
+        id: "22-3",
+        chapter: "Ch. 22",
+        concept: "Q12 · Concept 22.2",
+        stem: "In Darwin's view of descent with modification, which statement is correct?",
+        options: [
+          "Natural selection can improve the match between an organism and its environment.",
+          "Individual organisms evolve new traits during their own lifetimes.",
+          "Natural selection operates only when a species consciously needs to adapt.",
+          "Environmental changes have no effect on the organisms living in that habitat."
+        ],
+        answer: 0,
+        explanation: "Natural selection acts on heritable variation in populations (not individuals) over generations, increasing the frequency of traits that improve survival and reproduction in the local environment."
+      },
+      {
+        id: "22-4",
+        chapter: "Ch. 22",
+        concept: "Q18 · Concept 22.3",
+        stem: "According to the theory of evolution, anatomical homologies and molecular homologies should:",
+        options: [
+          "produce similar patterns of evolutionary relatedness",
+          "yield very different, unrelated hierarchical patterns",
+          "be understood to have arisen by chance alone",
+          "be completely independent of each other"
+        ],
+        answer: 0,
+        explanation: "Because both anatomical structures and DNA/protein sequences are inherited from common ancestors, evolutionary patterns from anatomical and molecular homologies should generally corroborate each other."
+      },
+
+      // ================= Chapter 23 (6) =================
+      {
+        id: "23-1",
+        chapter: "Ch. 23",
+        concept: "Concept 23.2",
+        stem: "In the Hardy–Weinberg equation (p² + 2pq + q² = 1), what does p² represent?",
+        options: [
+          "The expected frequency of homozygous dominant individuals in the population",
+          "The frequency of the dominant allele in the gene pool",
+          "The expected frequency of heterozygous individuals",
+          "The expected frequency of homozygous recessive individuals"
+        ],
+        answer: 0,
+        explanation: "If p is the frequency of the dominant allele A, then p² is the expected genotype frequency of AA (homozygous dominant), 2pq is Aa (heterozygotes), and q² is aa (homozygous recessive)."
+      },
+      {
+        id: "23-2",
+        chapter: "Ch. 23",
+        concept: "Concept 23.2",
+        stem: "If humans selectively hunt individuals displaying a dominant phenotype (AA and Aa), how will genotype frequencies change over time?",
+        options: [
+          "The frequency of homozygous dominants will go down, heterozygotes will go down, and homozygous recessives will go up.",
+          "Only homozygous dominants will go down; heterozygotes will go up.",
+          "All three genotype frequencies will remain unchanged.",
+          "Homozygous recessives will be eliminated first."
+        ],
+        answer: 0,
+        explanation: "Both AA and Aa individuals express the dominant phenotype and are targeted, reducing their frequencies whilst increasing the relative frequency of homozygous recessive (aa) individuals."
+      },
+      {
+        id: "23-3",
+        chapter: "Ch. 23",
+        concept: "Concept 23.3",
+        stem: "An earthquake kills most lizards on an island, leaving only a few closely related survivors that repopulate the island. This is an example of:",
+        options: [
+          "the bottleneck effect",
+          "the founder effect",
+          "gene flow",
+          "stabilising selection"
+        ],
+        answer: 0,
+        explanation: "A sudden, severe reduction in the size of an existing population due to a disaster causes genetic drift via the bottleneck effect. The founder effect occurs when a small group colonises a new habitat."
+      },
+      {
+        id: "23-4",
+        chapter: "Ch. 23",
+        concept: "Concept 23.4",
+        stem: "The evolution of antibiotic resistance in bacteria exposed to an antibiotic is an example of:",
+        options: [
+          "Directional selection",
+          "Stabilising selection",
+          "Disruptive selection",
+          "Balancing selection"
+        ],
+        answer: 0,
+        explanation: "Directional selection shifts the population's phenotypic distribution towards one extreme—in this case, higher antibiotic resistance."
+      },
+      {
+        id: "23-5",
+        chapter: "Ch. 23",
+        concept: "Concept 23.4",
+        stem: "Which statement best describes how natural selection shapes organisms?",
+        options: [
+          "Chance and the environment interact with natural selection, so that the best available traits are selected for.",
+          "Natural selection designs perfect organisms tailored to future environmental changes.",
+          "Mutation arises specifically to supply whatever trait an organism needs.",
+          "Natural selection acts directly on individual genotypes rather than phenotypes."
+        ],
+        answer: 0,
+        explanation: "Natural selection can only act on existing, randomly arising variation; it favours the best traits currently available rather than producing perfection."
+      },
+      {
+        id: "23-6",
+        chapter: "Ch. 23",
+        concept: "Concept 23.4",
+        stem: "Which statement regarding sexual selection is correct?",
+        options: [
+          "Sexual selection can result in sexual dimorphism—marked differences between the sexes in secondary sexual characteristics not directly associated with reproduction.",
+          "Intrasexual competition usually results in the death of most competing males.",
+          "Sexual selection always increases an individual's survival against predators.",
+          "Intersexual selection occurs only in plants."
+        ],
+        answer: 0,
+        explanation: "Sexual selection often produces sexual dimorphism (differences in size, plumage, or ornaments between sexes). Intrasexual competition typically relies on ritualised displays or combat rather than lethal outcomes."
+      }
+    ];
+
+    let activeChapter = "All";
+    let wrongOnlyMode = false;
+    let currentList = [];
+    const userAnswers = {};
+    let isSubmitted = false;
+
+    const filtersEl = document.getElementById("chapterFilters");
+    const quizEl = document.getElementById("quizContainer");
+    const summaryCard = document.getElementById("summaryCard");
+    const summaryScore = document.getElementById("summaryScore");
+    const summaryDetail = document.getElementById("summaryDetail");
+    const chapterBreakdown = document.getElementById("chapterBreakdown");
+    const progressText = document.getElementById("progressText");
+    const instantCheckbox = document.getElementById("instantMode");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareOptions(q) {
+      if (!q._shuffledOptions) {
+        const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        q._shuffledOptions = shuffleArray(indexed);
+      }
+      return q._shuffledOptions;
+    }
+
+    function getChapterLabel(chId) {
+      const found = CHAPTER_META.find(c => c.id === chId);
+      return found ? found.label : chId;
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      CHAPTER_META.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (activeChapter === ch.id && !wrongOnlyMode ? " active" : "");
+        const count = ch.id === "All"
+          ? QUESTIONS.length
+          : QUESTIONS.filter(q => q.chapter === ch.id).length;
+        btn.textContent = `${ch.label} (${count})`;
+        btn.addEventListener("click", () => {
+          activeChapter = ch.id;
+          wrongOnlyMode = false;
+          renderFilters();
+          renderQuiz();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function getVisibleQuestions() {
+      let base = currentList.length ? currentList : QUESTIONS;
+      if (wrongOnlyMode) {
+        return base.filter(q => {
+          const opts = prepareOptions(q);
+          const chosen = userAnswers[q.id];
+          return chosen === undefined || !opts[chosen].isCorrect;
+        });
+      }
+      if (activeChapter === "All") return base;
+      return base.filter(q => q.chapter === activeChapter);
+    }
+
+    function updateProgress() {
+      const visible = getVisibleQuestions();
+      const answered = visible.filter(q => userAnswers[q.id] !== undefined).length;
+      progressText.textContent = `${answered} / ${visible.length} answered`;
+    }
+
+    function renderQuiz() {
+      const list = getVisibleQuestions();
+      quizEl.innerHTML = "";
+
+      if (list.length === 0) {
+        quizEl.innerHTML = `<div class="q-card"><p style="margin:0;">No questions match this filter.</p></div>`;
+        updateProgress();
+        return;
+      }
+
+      list.forEach((q, idx) => {
+        const opts = prepareOptions(q);
+        const chosen = userAnswers[q.id];
+        const showFeedback = isSubmitted || (instantCheckbox.checked && chosen !== undefined);
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `<span>Question ${idx + 1}</span><span class="q-badge">${getChapterLabel(q.chapter)} · ${q.concept}</span>`;
+        card.appendChild(meta);
+
+        const stem = document.createElement("p");
+        stem.className = "q-stem";
+        stem.textContent = q.stem;
+        card.appendChild(stem);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "options";
+
+        const letters = ["A", "B", "C", "D"];
+        opts.forEach((opt, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "option";
+
+          if (showFeedback) {
+            if (opt.isCorrect) {
+              label.classList.add("correct-choice");
+            } else if (chosen === optIdx && !opt.isCorrect) {
+              label.classList.add("wrong-choice");
+            }
+          }
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `q_${q.id}`;
+          input.value = optIdx;
+          input.checked = chosen === optIdx;
+          input.addEventListener("change", () => {
+            userAnswers[q.id] = optIdx;
+            updateProgress();
+            if (instantCheckbox.checked || isSubmitted) {
+              renderQuiz();
+              if (isSubmitted) updateSummary();
+            }
+          });
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = `${letters[optIdx]}. ${opt.text}`;
+
+          label.appendChild(input);
+          label.appendChild(textSpan);
+          optsWrap.appendChild(label);
+        });
+
+        card.appendChild(optsWrap);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        if (showFeedback) {
+          fb.classList.add("visible");
+          const isCorrect = chosen !== undefined && opts[chosen].isCorrect;
+          fb.classList.add(isCorrect ? "is-correct" : "is-wrong");
+          const prefix = chosen === undefined
+            ? "Unanswered — "
+            : isCorrect
+              ? "Correct — "
+              : "Incorrect — ";
+          fb.innerHTML = `<strong>${prefix}</strong>${q.explanation}`;
+        }
+        card.appendChild(fb);
+        quizEl.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function updateSummary() {
+      const list = getVisibleQuestions();
+      let correctCount = 0;
+      const byChapter = {};
+
+      list.forEach(q => {
+        if (!byChapter[q.chapter]) byChapter[q.chapter] = { total: 0, correct: 0 };
+        byChapter[q.chapter].total += 1;
+        const opts = prepareOptions(q);
+        const chosen = userAnswers[q.id];
+        if (chosen !== undefined && opts[chosen].isCorrect) {
+          correctCount += 1;
+          byChapter[q.chapter].correct += 1;
+        }
+      });
+
+      const pct = list.length ? Math.round((correctCount / list.length) * 100) : 0;
+      summaryScore.textContent = `Score: ${correctCount} / ${list.length} (${pct}%)`;
+      summaryDetail.textContent = pct >= 85
+        ? "Strong grasp of these concepts. Review any missed items below."
+        : "Focus on the highlighted explanations below and retry the incorrect questions.";
+
+      chapterBreakdown.innerHTML = "";
+      Object.keys(byChapter).forEach(ch => {
+        const chip = document.createElement("span");
+        chip.className = "chapter-chip";
+        chip.textContent = `${getChapterLabel(ch)}: ${byChapter[ch].correct}/${byChapter[ch].total}`;
+        chapterBreakdown.appendChild(chip);
+      });
+
+      summaryCard.classList.add("visible");
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      isSubmitted = true;
+      renderQuiz();
+      updateSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("submitBtnBottom").addEventListener("click", () => {
+      isSubmitted = true;
+      renderQuiz();
+      updateSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      QUESTIONS.forEach(q => { delete q._shuffledOptions; });
+      currentList = shuffleArray(QUESTIONS);
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      isSubmitted = false;
+      wrongOnlyMode = false;
+      summaryCard.classList.remove("visible");
+      renderFilters();
+      renderQuiz();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      isSubmitted = false;
+      wrongOnlyMode = false;
+      summaryCard.classList.remove("visible");
+      renderFilters();
+      renderQuiz();
+    });
+
+    document.getElementById("retryWrongBtn").addEventListener("click", () => {
+      wrongOnlyMode = true;
+      isSubmitted = false;
+      summaryCard.classList.remove("visible");
+      renderFilters();
+      renderQuiz();
+    });
+
+    instantCheckbox.addEventListener("change", () => {
+      renderQuiz();
+    });
+
+    currentList = [...QUESTIONS];
+    renderFilters();
+    renderQuiz();
+  </script>
+</body>
+</html>
